@@ -7,9 +7,12 @@
   <header>
     {{ partial "header.html" . }}
   </header>
-  <main>
-    {{ block "main" . }}{{ end }}
-  </main>
+  <div class="layout">
+    <main>
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "toc.html" . }}
+  </div>
   <footer>
     {{ partial "footer.html" . }}
   </footer>
