@@ -15,11 +15,12 @@
 .toc {
   flex: 0 0 220px;
   position: sticky;
-  top: var(--header-h);
+  top: calc(var(--header-h) + 1rem);
   align-self: flex-start;
-  max-height: calc(100vh - var(--header-h) - 1rem);
+  max-height: calc(100vh - var(--header-h) - 2rem);
   overflow-y: auto;
   font-size: 0.875rem;
+  padding-top: 0.5rem;
 }
 
 .toc h2 {
