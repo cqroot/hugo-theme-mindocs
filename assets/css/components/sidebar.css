@@ -21,6 +21,19 @@
   border-bottom: none;
 }
 
+.sidebar h3 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0.75rem 0 0.35rem;
+  color: var(--fg);
+  font-weight: bold;
+}
+
+.sidebar-section + .sidebar-section {
+  margin-top: 0.5rem;
+}
+
 .sidebar ul {
   list-style: none;
   margin: 0;

@@ -7,7 +7,7 @@
   <header>
     {{ partial "header.html" . }}
   </header>
-  {{ partial "sidebar.html" . }}
+  {{ if not .IsHome }}{{ partial "sidebar.html" . }}{{ end }}
   <div class="layout">
     <main>
       {{ block "main" . }}{{ end }}
