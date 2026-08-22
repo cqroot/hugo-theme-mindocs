@@ -1,9 +1,9 @@
 .layout {
   display: flex;
   gap: 2rem;
-  max-width: 1280px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0;
   align-items: flex-start;
 }
 

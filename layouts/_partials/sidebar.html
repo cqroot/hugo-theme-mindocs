@@ -1,0 +1,10 @@
+<aside class="sidebar">
+  <h2>Articles</h2>
+  <ul>
+    {{- range site.RegularPages.ByDate.Reverse }}
+      <li>
+        <a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} class="active"{{ end }}>{{ .LinkTitle }}</a>
+      </li>
+    {{- end }}
+  </ul>
+</aside>
