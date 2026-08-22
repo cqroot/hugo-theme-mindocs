@@ -5,8 +5,9 @@ body {
   color: #222;
   font-family: sans-serif;
   line-height: 1.5;
-  margin: 1rem;
+  margin: 1rem auto;
   max-width: 768px;
+  padding-top: 4rem;
 }
 
 a {
