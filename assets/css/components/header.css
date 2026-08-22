@@ -35,3 +35,18 @@ header {
 .header-inner nav li {
   display: inline;
 }
+
+.header-inner nav a {
+  color: #444;
+  font-size: 0.95rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.header-inner nav a:hover,
+.header-inner nav a.active,
+.header-inner nav a.ancestor {
+  color: #222;
+  border-bottom-color: #222;
+}
