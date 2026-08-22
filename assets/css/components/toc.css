@@ -53,10 +53,14 @@
   color: #444;
   display: block;
   line-height: 1.4;
+  font-weight: normal;
+  font-family: inherit;
+  text-decoration: none;
 }
 
 .toc #TableOfContents a:hover {
-  color: #00e;
+  color: #005a9c;
+  text-decoration: none;
 }
 
 @media (max-width: 900px) {

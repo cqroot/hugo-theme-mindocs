@@ -5,15 +5,14 @@ header {
   right: 0;
   z-index: 1000;
   background: #fff;
-  border-bottom: 1px solid #222;
-  margin-bottom: 1rem;
-  padding: 0.5rem 1rem;
+  border-bottom: 1px solid #ddd;
+  padding: 0.6rem 3%;
   box-sizing: border-box;
 }
 
 .header-inner {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   max-width: 1100px;
   margin: 0 auto;
@@ -21,12 +20,13 @@ header {
 
 .header-inner h1 {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 22px;
+  color: #102c4a;
 }
 
 .header-inner nav ul {
   display: flex;
-  gap: 1rem;
+  gap: 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -38,15 +38,16 @@ header {
 
 .header-inner nav a {
   color: #444;
-  font-size: 0.95rem;
+  font-size: 13px;
+  font-weight: bold;
+  font-family: Verdana, Helvetica, sans-serif;
   padding: 0.25rem 0;
-  border-bottom: 1px solid transparent;
-  transition: color 0.15s, border-color 0.15s;
+  text-decoration: none;
+  transition: color 0.15s;
 }
 
 .header-inner nav a:hover,
 .header-inner nav a.active,
 .header-inner nav a.ancestor {
-  color: #222;
-  border-bottom-color: #222;
+  color: #005a9c;
 }
