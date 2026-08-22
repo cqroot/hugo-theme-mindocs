@@ -22,7 +22,7 @@ header {
 
 .header-inner h1 {
   margin: 0;
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1;
   color: var(--heading-h1);
 }
@@ -56,7 +56,7 @@ header {
 
 .header-inner nav a {
   color: var(--nav-fg);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: bold;
   font-family: Verdana, Helvetica, sans-serif;
   padding: 0.25rem 0;
