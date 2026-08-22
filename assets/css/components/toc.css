@@ -15,9 +15,9 @@
 .toc {
   flex: 0 0 220px;
   position: sticky;
-  top: 4rem;
+  top: var(--header-h);
   align-self: flex-start;
-  max-height: calc(100vh - 5rem);
+  max-height: calc(100vh - var(--header-h) - 1rem);
   overflow-y: auto;
   font-size: 0.875rem;
 }
@@ -27,11 +27,12 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin: 0 0 0.5rem;
-  color: #555;
+  color: var(--fg);
+  border-bottom: none;
 }
 
 .toc #TableOfContents {
-  border-left: 1px solid #ddd;
+  border-left: 1px solid var(--border);
   padding-left: 0.75rem;
 }
 
@@ -50,7 +51,7 @@
 }
 
 .toc #TableOfContents a {
-  color: #444;
+  color: var(--nav-fg);
   display: block;
   line-height: 1.4;
   font-weight: normal;
@@ -59,7 +60,7 @@
 }
 
 .toc #TableOfContents a:hover {
-  color: #005a9c;
+  color: var(--nav-hover);
   text-decoration: none;
 }
 

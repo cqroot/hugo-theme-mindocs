@@ -1,8 +1,8 @@
 footer {
-  border-top: 1px solid #ddd;
+  border-top: 1px solid var(--border);
   margin-top: 2rem;
   padding-top: 1rem;
-  color: #aaa;
+  color: var(--footer-fg);
   text-align: center;
   font-size: 12px;
 }
