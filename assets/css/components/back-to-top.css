@@ -13,15 +13,23 @@
   border-radius: 0.5rem;
   padding: 0;
   cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-  transition: color 0.15s, border-color 0.15s, transform 0.15s;
+  transition: opacity 0.2s, visibility 0.2s, transform 0.2s, color 0.15s, border-color 0.15s;
   z-index: 200;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
 .back-to-top:hover {
   color: var(--nav-hover);
   border-color: var(--nav-hover);
-  transform: translateY(-2px);
 }
 
 .back-to-top svg {

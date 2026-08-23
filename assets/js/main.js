@@ -26,6 +26,15 @@
 
     var backToTop = document.querySelector('.back-to-top');
     if (backToTop) {
+      var toggleVisible = function () {
+        if (window.scrollY > 100) {
+          backToTop.classList.add('visible');
+        } else {
+          backToTop.classList.remove('visible');
+        }
+      };
+      toggleVisible();
+      window.addEventListener('scroll', toggleVisible, { passive: true });
       backToTop.addEventListener('click', function () {
         window.scrollTo(0, 0);
       });
