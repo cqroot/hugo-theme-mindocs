@@ -18,7 +18,7 @@ A minimal, clean Hugo theme for documentation and blogs.
 Clone or download this theme into your Hugo site's `themes/` directory:
 
 ```bash
-git clone https://github.com/your-username/mindocs.git themes/mindocs
+git clone https://github.com/cqroot/hugo-theme-mindocs.git themes/mindocs
 ```
 
 Then reference it from your site's `hugo.toml`:
@@ -37,6 +37,9 @@ All optional parameters go under `[params]` in `hugo.toml`:
 [params]
   github = "https://github.com/your-username/your-repo"
 ```
+
+Replace `your-username/your-repo` with your own repository. To host this theme
+itself, see [cqroot/hugo-theme-mindocs](https://github.com/cqroot/hugo-theme-mindocs).
 
 | Key      | Description                                                                                  |
 | -------- | -------------------------------------------------------------------------------------------- |

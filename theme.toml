@@ -1,0 +1,23 @@
+name = "Mindocs"
+license = "MIT"
+description = "A minimal, clean Hugo theme for documentation and blogs with light/dark theme toggle, sidebar, and TOC."
+homepage = "https://github.com/cqroot/hugo-theme-mindocs"
+tags = ["blog", "documentation", "minimal", "dark mode", "responsive"]
+features = [
+    "fixed header with main navigation",
+    "sticky left sidebar listing articles by section",
+    "sticky table of contents sidebar",
+    "light/dark theme toggle with system preference detection",
+    "optional GitHub repository link button",
+    "back-to-top button on article pages",
+    "responsive layout",
+    "CSS variables for full theme customization",
+    "no external dependencies"
+]
+
+authors = [
+  { name = "cqroot", homepage = "https://github.com/cqroot" }
+]
+
+[module]
+hugoVersion = { min = "0.146.0" }
