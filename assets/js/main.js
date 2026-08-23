@@ -23,6 +23,13 @@
         try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
       });
     }
+
+    var backToTop = document.querySelector('.back-to-top');
+    if (backToTop) {
+      backToTop.addEventListener('click', function () {
+        window.scrollTo(0, 0);
+      });
+    }
   }
 
   if (document.readyState === 'loading') {
