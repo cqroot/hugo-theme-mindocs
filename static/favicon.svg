@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .left { fill: #818cf8; }
+    .right { fill: #4f46e5; }
+    @media (prefers-color-scheme: dark) {
+      .left { fill: #c7d2fe; }
+      .right { fill: #818cf8; }
+    }
+  </style>
+  <path class="left" d="M2 6 C 8 5, 14 6, 16 9 L 16 28 C 14 26, 8 25, 2 26 Z"/>
+  <path class="right" d="M16 9 C 18 6, 24 5, 30 6 L 30 26 C 24 25, 18 26, 16 28 Z"/>
+</svg>
