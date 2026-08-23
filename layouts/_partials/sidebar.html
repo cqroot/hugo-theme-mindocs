@@ -1,17 +1,50 @@
+{{- /*
+Renders the left sidebar. Each top-level subdirectory of a top-level section
+(docs, posts, etc.) becomes its own sidebar-section with the directory name as
+heading. Loose pages at the root of a top-level section are listed flat at the
+bottom without a heading.
+
+@context {page} page The current page being rendered.
+*/}}
+
 <aside class="sidebar">
+  {{- $currentPage := . }}
   {{- range site.Sections.ByTitle }}
-    {{- $pages := sort .RegularPages "File.ContentBaseName" "asc" }}
-    {{- if $pages }}
-      <div class="sidebar-section">
-        <h3>{{ .Section | title }}</h3>
-        <ul>
-          {{- range $pages }}
-            <li>
-              <a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} class="active"{{ end }}>{{ .LinkTitle }}</a>
-            </li>
-          {{- end }}
-        </ul>
-      </div>
+    {{- $sections := .Sections.ByTitle }}
+    {{- $loosePages := .RegularPages.ByWeight }}
+    {{- range $sections }}
+      {{- if .Pages }}
+        <div class="sidebar-section">
+          <h3>{{ .LinkTitle }}</h3>
+          <ul>
+            {{- partial "inline/sidebar/walk.html" (dict "currentPage" $currentPage "section" .) }}
+          </ul>
+        </div>
+      {{- end }}
+    {{- end }}
+    {{- if $loosePages }}
+      <ul>
+        {{- range $loosePages }}
+          <li>
+            <a href="{{ .RelPermalink }}"{{ if eq $currentPage.RelPermalink .RelPermalink }} class="active"{{ end }}>{{ .LinkTitle }}</a>
+          </li>
+        {{- end }}
+      </ul>
     {{- end }}
   {{- end }}
 </aside>
+
+{{- define "_partials/inline/sidebar/walk.html" }}
+  {{- $currentPage := .currentPage }}
+  {{- $section := .section }}
+  {{- range $section.Pages.ByWeight }}
+    <li>
+      <a href="{{ .RelPermalink }}"{{ if eq $currentPage.RelPermalink .RelPermalink }} class="active"{{ end }}>{{ .LinkTitle }}</a>
+      {{- if and (eq .Kind "section") .Pages }}
+        <ul>
+          {{- partial "inline/sidebar/walk.html" (dict "currentPage" $currentPage "section" .) }}
+        </ul>
+      {{- end }}
+    </li>
+  {{- end }}
+{{- end }}
