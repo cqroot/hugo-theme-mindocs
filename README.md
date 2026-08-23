@@ -72,8 +72,9 @@ Define the main menu in `hugo.toml`:
 
 - **Header**: Fixed to the top of the viewport. Contains the site title (linked to home),
   main navigation, optional GitHub link, and theme toggle.
-- **Left sidebar**: Sticky, lists every top-level section and the articles within it.
-  Hidden on the home page. Hidden on screens narrower than 1100px.
+- **Left sidebar**: Sticky, groups pages by the first-level subdirectory of each top-level
+  section and renders the tree recursively. Hidden on the home page. Hidden on screens
+  narrower than 1100px.
 - **Table of contents**: Sticky on the right, shown only on pages that contain headings.
   Hidden on screens narrower than 900px.
 - **Footer**: Simple copyright line.
@@ -105,11 +106,15 @@ and `scroll-margin-top` to keep all offsets consistent.
 
 ### Sidebar Grouping
 
-The left sidebar groups pages by their top-level section. Section titles use the
-raw directory name (not Hugo's auto-pluralized `.Title`). Items within each
-section are sorted by `File.ContentBaseName`, which gives the directory name
-for leaf bundles (e.g. `post-3` for `post-3/index.md`) and the file name for
-regular pages. Drafts and empty sections are skipped.
+For each top-level section (e.g. `docs`, `posts`), the sidebar iterates its
+first-level subdirectories. Each subdirectory becomes its own `sidebar-section`
+with the directory's title (from `_index.md`, or the directory name as fallback)
+as the heading, and its articles and nested subdirectories are listed inside.
+Items within each group are sorted by `Pages.ByWeight` and rendered
+recursively, so deeply nested sections (such as `docs/go/01-data-types/`) are
+shown in full. Loose pages sitting at the root of a top-level section (no
+subdirectory) are listed flat at the bottom without a heading. Sections that
+contain no pages are skipped.
 
 ## Customization
 
@@ -137,6 +142,7 @@ The most useful variables:
 ├── assets/
 │   ├── css/
 │   │   ├── components/
+│   │   │   ├── back-to-top.css
 │   │   │   ├── footer.css
 │   │   │   ├── header.css
 │   │   │   ├── sidebar.css
@@ -144,9 +150,9 @@ The most useful variables:
 │   │   └── main.css
 │   └── js/
 │       └── main.js
-├── content/
-├── hugo.toml
-├── i18n/
+├── exampleSite/
+│   ├── content/
+│   └── hugo.toml
 ├── layouts/
 │   ├── _partials/
 │   │   ├── footer.html
