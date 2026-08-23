@@ -1,15 +1,17 @@
 <aside class="sidebar">
   {{- range site.Sections.ByTitle }}
-    <div class="sidebar-section">
-      <h3>{{ .Section | title }}</h3>
-      <ul>
-        {{- $pages := sort .RegularPages "File.ContentBaseName" "asc" }}
-        {{- range $pages }}
-          <li>
-            <a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} class="active"{{ end }}>{{ .LinkTitle }}</a>
-          </li>
-        {{- end }}
-      </ul>
-    </div>
+    {{- $pages := sort .RegularPages "File.ContentBaseName" "asc" }}
+    {{- if $pages }}
+      <div class="sidebar-section">
+        <h3>{{ .Section | title }}</h3>
+        <ul>
+          {{- range $pages }}
+            <li>
+              <a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} class="active"{{ end }}>{{ .LinkTitle }}</a>
+            </li>
+          {{- end }}
+        </ul>
+      </div>
+    {{- end }}
   {{- end }}
 </aside>

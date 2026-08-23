@@ -4,11 +4,13 @@ A minimal, clean Hugo theme for documentation and blogs.
 
 ## Features
 
-- Fixed top header with site title (links to home) and main navigation
-- Sticky table of contents sidebar on content pages
-- Light/dark theme toggle with system preference detection
-- Optional GitHub repository link button
-- Responsive layout (TOC hidden on narrow screens)
+- Fixed top header with site title (linked to home), main navigation, and a theme toggle
+- Left sidebar listing all sections and their articles (hidden on the home page and narrow screens)
+- Sticky table of contents sidebar on content pages with headings
+- Light/dark theme toggle with system preference detection and persistence
+- Optional GitHub repository link button in the header
+- Responsive layout: sidebars collapse on narrow screens
+- CSS variables for all colors, with full light and dark theme support
 - No external dependencies
 
 ## Installation
@@ -27,15 +29,18 @@ theme = "mindocs"
 
 ## Configuration
 
-Add the following to your `hugo.toml`:
+### Site Parameters
+
+All optional parameters go under `[params]` in `hugo.toml`:
 
 ```toml
 [params]
   github = "https://github.com/your-username/your-repo"
 ```
 
-The `github` parameter is optional. When set, a GitHub icon button is displayed
-in the header next to the navigation. When omitted, the button is hidden.
+| Key      | Description                                                                                  |
+| -------- | -------------------------------------------------------------------------------------------- |
+| `github` | URL of the GitHub repository. When set, a GitHub icon button appears in the header. Hidden if unset. |
 
 ### Menu
 
@@ -60,22 +65,33 @@ Define the main menu in `hugo.toml`:
 
 ## Theme Behavior
 
+### Layout
+
+- **Header**: Fixed to the top of the viewport. Contains the site title (linked to home),
+  main navigation, optional GitHub link, and theme toggle.
+- **Left sidebar**: Sticky, lists every top-level section and the articles within it.
+  Hidden on the home page. Hidden on screens narrower than 1100px.
+- **Table of contents**: Sticky on the right, shown only on pages that contain headings.
+  Hidden on screens narrower than 900px.
+- **Footer**: Simple copyright line.
+
 ### Theme Toggle
 
-The theme toggle button is always present in the header. The initial color
-mode is determined by:
+The theme toggle button is always present in the header. The initial color mode
+is determined by:
 
 1. The user's previous choice (stored in `localStorage` under the `theme` key)
 2. The system preference via `prefers-color-scheme`
 3. Light mode as a final fallback
 
 While no explicit choice is stored, the theme follows the system preference
-automatically (including live updates when the OS theme changes).
+automatically (including live updates when the OS theme changes). Once the user
+clicks the toggle, their choice is persisted and overrides the system preference.
 
 ### Table of Contents
 
-A sticky TOC sidebar is rendered on pages that contain headings (h2-h6). Pages
-without headings show no sidebar.
+A sticky TOC sidebar is rendered on pages that contain headings. Pages without
+headings show no sidebar.
 
 ### Anchor Scrolling
 
@@ -83,6 +99,32 @@ Anchor links (including TOC entries) scroll so the target heading lands
 directly below the fixed header. The header height is defined as the CSS
 variable `--header-h` (3rem by default) and is referenced by `scroll-padding-top`
 and `scroll-margin-top` to keep all offsets consistent.
+
+### Sidebar Grouping
+
+The left sidebar groups pages by their top-level section. Section titles use the
+raw directory name (not Hugo's auto-pluralized `.Title`). Items within each
+section are sorted by `File.ContentBaseName`, which gives the directory name
+for leaf bundles (e.g. `post-3` for `post-3/index.md`) and the file name for
+regular pages. Drafts and empty sections are skipped.
+
+## Customization
+
+The theme exposes CSS variables for all colors at two levels:
+
+- `:root` — light theme defaults
+- `[data-theme="dark"]` — dark theme overrides
+
+The most useful variables:
+
+```css
+--bg, --fg           /* page background and text */
+--link               /* main content link color */
+--heading-h1..h5     /* heading colors */
+--nav-fg, --nav-hover /* sidebar and nav link colors */
+--code-bg, --code-fg /* code block colors */
+--border             /* general separator color */
+```
 
 ## Project Structure
 
@@ -94,6 +136,7 @@ and `scroll-margin-top` to keep all offsets consistent.
 │   │   ├── components/
 │   │   │   ├── footer.css
 │   │   │   ├── header.css
+│   │   │   ├── sidebar.css
 │   │   │   └── toc.css
 │   │   └── main.css
 │   └── js/
@@ -106,18 +149,22 @@ and `scroll-margin-top` to keep all offsets consistent.
 │   │   ├── footer.html
 │   │   ├── github.html
 │   │   ├── head/
+│   │   │   ├── css.html
+│   │   │   └── js.html
 │   │   ├── header.html
-│   │   ├── menu.html
-│   │   ├── toc.html
 │   │   ├── head.html
-│   │   └── terms.html
+│   │   ├── menu.html
+│   │   ├── sidebar.html
+│   │   ├── terms.html
+│   │   └── toc.html
 │   ├── baseof.html
 │   ├── home.html
 │   ├── page.html
 │   ├── section.html
 │   ├── taxonomy.html
 │   └── term.html
-└── static/
+├── static/
+└── README.md
 ```
 
 ## License
